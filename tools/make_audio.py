@@ -60,6 +60,10 @@ def tts_text(item):
             return item["tts"]
         ja = item.get("ja") or ""
         kana = item.get("kana") or ""
+        # 含「へ」的假名句要交給漢字原句：Azure 見到「へや」會當助詞讀成 e（部屋→このえや）。
+        # 有漢字時漢字本身已能消歧義；純假名句（ja==kana）才走假名。
+        if kana and "へ" in kana and ja and ja != kana:
+            return ja
         if kana:
             return speech(ja, kana)[0]
         return ja
