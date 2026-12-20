@@ -1004,7 +1004,7 @@
     <span class="b2">nihongo-step</span>
   </a>
   <div class="hact">
-    <span class="ver" id="verTag">v429</span>
+    <span class="ver" id="verTag">v430</span>
   </div>
 </header>
 <main class="wrap" id="app"><div class="err">載入中……</div></main>
@@ -5610,7 +5610,7 @@
     if (/audio\/adjform\//.test(url)) return 'f2';
     /* 順序表音檔（audio/seq/）剪過靜音、內容變過，版本一齊推，免得手機用舊快取 */
     /* 順序表與聽解測驗音檔已轉 Azure，另給一個版本號 */
-    if (/audio\/(seq|exam)\//.test(url)) return 's3';
+    if (/audio\/(seq|exam)\//.test(url)) return 's4';
     if (!/\/L\d{2}-v\d+\.mp3$/.test(url)) return 'e30';
     return AUDIO.v || 1;
   }
